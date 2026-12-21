@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashish Velaparthi · Software Engineer</title>
+<meta name="description" content="Ashish Velaparthi: software engineer building reliable backend systems and production LLM applications.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <p class="eyebrow">Software Engineer · Phoenix, AZ</p>
+  <h1>Ashish Velaparthi</h1>
+  <p class="lede">I build backend systems and production LLM applications, and I care most about the unglamorous part: making them reliable, measurable and affordable to run.</p>
+  <nav class="links">
+    <a href="https://github.com/ashishvelaparthi17">GitHub</a>
+    <a href="https://www.linkedin.com/in/ashishv01">LinkedIn</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+  </nav>
+</header>
+
+<section id="projects">
+  <h2>Projects</h2>
+
+  <article class="project">
+    <div class="project-head">
+      <h3><a href="https://github.com/ashishvelaparthi17/claimcascade">claimcascade</a></h3>
+      <span class="tags">Python · MLX · LoRA · FastAPI · Docker</span>
+    </div>
+    <p>Most LLM apps send every request to the biggest model they can afford. claimcascade asks how much of that is waste. It reads insurance claim messages (email, web forms, SMS, voicemail transcripts) and decides what happens next: open a claim, ask for missing details, escalate an injury, or ignore a non-claim.</p>
+    <ul>
+      <li>A fine-tuned <strong>1.5B model</strong> handles routine messages. When it is unsure, judged by its lowest token log-probability and whether its answer agrees with itself, the message goes to a <strong>7B model</strong>, and disagreements go to a human.</li>
+      <li>Routing thresholds are chosen on a validation split to stay inside an <strong>error budget</strong>, then reported once on a held-out test set.</li>
+      <li>Training data is generated <strong>labels first</strong>: the correct answer is fixed before a model writes the message, and a quality gate rejects drafts that drop or leak facts.</li>
+      <li>Runs entirely on open models on a laptop, at <strong>$0</strong> in API costs. The service fails safe to human review under load or timeouts, and ships with metrics, Docker and CI.</li>
+    </ul>
+    <!--RESULTS-->
+  </article>
+
+  <p class="next">Next up: tooling for testing AI agents, and a retrieval-grounded assistant for production incidents.</p>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+
+  <div class="job">
+    <div class="job-head"><h3>CSAA Insurance Group (AAA)</h3><span>Software Engineer · 2025 – present</span></div>
+    <p>Build production AI services for insurance compliance: automated decisions, human review for high-risk cases, and full audit trails. Python, FastAPI and event-driven AWS services, with monitoring and alerting.</p>
+  </div>
+
+  <div class="job">
+    <div class="job-head"><h3>American Express</h3><span>Software Engineer II · 2024 – 2025</span></div>
+    <p>Go microservices for high-volume telemetry, real-time streaming pipelines on GCP, and React/TypeScript dashboards.</p>
+  </div>
+
+  <div class="job">
+    <div class="job-head"><h3>Verizon</h3><span>Full Stack Developer · 2023 – 2024</span></div>
+    <p>High-throughput Kafka event streaming, PySpark and Airflow data pipelines, and FastAPI ingestion services for network performance data.</p>
+  </div>
+
+  <div class="job">
+    <div class="job-head"><h3>Amazon Web Services</h3><span>SDE Intern · 2022</span></div>
+    <p>Serverless provisioning workflows in Java and Lambda, and caching improvements for an internal developer portal.</p>
+  </div>
+
+  <div class="job">
+    <div class="job-head"><h3>Wipro</h3><span>Software Engineer · 2020 – 2021</span></div>
+    <p>Flask and PostgreSQL APIs, CI/CD with Jenkins and Docker, and test automation with pytest.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>AI / ML</dt><dd>LoRA fine-tuning (MLX), LLM evaluation and calibration, RAG, multi-agent orchestration, Amazon Bedrock, vLLM</dd>
+    <dt>Languages</dt><dd>Python, Java, Go, TypeScript, SQL</dd>
+    <dt>Backend &amp; cloud</dt><dd>FastAPI, AWS (Lambda, EventBridge, DynamoDB, RDS, S3), GCP, Kafka, Airflow, PostgreSQL, Redis</dd>
+    <dt>Operations</dt><dd>Docker, Kubernetes, GitHub Actions, GitLab CI, Prometheus, CloudWatch</dd>
+  </dl>
+</section>
+
+<section id="education">
+  <h2>Education &amp; certifications</h2>
+  <p><strong>M.S. Information Technology</strong>, Arizona State University (GPA 4.0)<br>
+  <strong>B.E. Computer Science</strong>, GITAM University<br>
+  AWS Certified AI Practitioner · AWS Certified Developer – Associate</p>
+</section>
+
+<footer>
+  <p>Open to backend and AI engineering roles. The best way to reach me is <a href="https://www.linkedin.com/in/ashishv01">LinkedIn</a>.</p>
+</footer>
+
+</main>
+</body>
+</html>
