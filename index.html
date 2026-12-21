@@ -37,7 +37,13 @@
       <li>Training data is generated <strong>labels first</strong>: the correct answer is fixed before a model writes the message, and a quality gate rejects drafts that drop or leak facts.</li>
       <li>Runs entirely on open models on a laptop, at <strong>$0</strong> in API costs. The service fails safe to human review under load or timeouts, and ships with metrics, Docker and CI.</li>
     </ul>
-    <!--RESULTS-->
+    <div class="stats">
+      <div class="stat"><b>99.1%</b><span>routing accuracy, fine-tuned 1.5B (7B prompted: 80.6%)</span></div>
+      <div class="stat"><b>0.9%</b><span>critical error rate (7B prompted: 14.1%)</span></div>
+      <div class="stat"><b>71% / 23% / 6%</b><span>handled by small model / 7B / human</span></div>
+      <div class="stat"><b>$0</b><span>in API costs, all open models</span></div>
+    </div>
+    <p>Biggest lesson: cleaning the data cut critical errors from 7.0% to 0.9%, more than any model change did. Measured on a held-out test split of 227 messages. <a href="https://github.com/ashishvelaparthi17/claimcascade#results">Full results</a>.</p>
   </article>
 
   <p class="next">Next up: tooling for testing AI agents, and a retrieval-grounded assistant for production incidents.</p>
