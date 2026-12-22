@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ashish Velaparthi · Software Engineer</title>
-<meta name="description" content="Ashish Velaparthi: software engineer building reliable backend systems and production LLM applications.">
+<meta name="description" content="Ashish Velaparthi: software engineer building reliable backend systems for AI.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
 
 <header class="hero">
-  <p class="eyebrow">Software Engineer · Phoenix, AZ</p>
+  <p class="eyebrow">Backend &amp; AI Systems · Phoenix, AZ</p>
   <h1>Ashish Velaparthi</h1>
-  <p class="lede">I build backend systems and production LLM applications, and I care most about the unglamorous part: making them reliable, measurable and affordable to run.</p>
+  <p class="lede">I build reliable backend systems for AI. I care most about the unglamorous part: making them dependable, measurable and affordable to run.</p>
   <nav class="links">
     <a href="https://github.com/ashishvelaparthi17">GitHub</a>
     <a href="https://www.linkedin.com/in/ashishv01">LinkedIn</a>
@@ -35,7 +35,7 @@
       <li>A fine-tuned <strong>1.5B model</strong> handles routine messages. When it is unsure, judged by its lowest token log-probability and whether its answer agrees with itself, the message goes to a <strong>7B model</strong>, and disagreements go to a human.</li>
       <li>Routing thresholds are chosen on a validation split to stay inside an <strong>error budget</strong>, then reported once on a held-out test set.</li>
       <li>Training data is generated <strong>labels first</strong>: the correct answer is fixed before a model writes the message, and a quality gate rejects drafts that drop or leak facts.</li>
-      <li>Runs entirely on open models on a laptop, at <strong>$0</strong> in API costs. The service fails safe to human review under load or timeouts, and ships with metrics, Docker and CI.</li>
+      <li>Runs entirely on open models on a laptop, at <strong>$0</strong> in API costs. The service sends model errors and timeouts to human review, rejects excess load cleanly, and ships with metrics, Docker and CI.</li>
     </ul>
     <div class="stats">
       <div class="stat"><b>99.1%</b><span>routing accuracy, fine-tuned 1.5B (7B prompted: 80.6%)</span></div>
@@ -59,32 +59,32 @@
 
   <div class="job">
     <div class="job-head"><h3>Financial services</h3><span>Software Engineer II · 2024 – 2025</span></div>
-    <p>Go microservices for high-volume telemetry, real-time streaming pipelines on GCP, and React/TypeScript dashboards.</p>
+    <p>Go services for system health telemetry, PostgreSQL query tuning, testing and releases.</p>
   </div>
 
   <div class="job">
     <div class="job-head"><h3>Telecommunications</h3><span>Full Stack Developer · 2023 – 2024</span></div>
-    <p>High-throughput Kafka event streaming, PySpark and Airflow data pipelines, and FastAPI ingestion services for network performance data.</p>
+    <p>Python and FastAPI services, React dashboards for network monitoring, testing and releases.</p>
   </div>
 
   <div class="job">
     <div class="job-head"><h3>Cloud computing</h3><span>SDE Intern · 2022</span></div>
-    <p>Serverless provisioning workflows in Java and Lambda, and caching improvements for an internal developer portal.</p>
+    <p>Node.js and TypeScript backend for an open-source platform that lets researchers launch secure cloud workspaces.</p>
   </div>
 
   <div class="job">
     <div class="job-head"><h3>IT services</h3><span>Software Engineer · 2020 – 2021</span></div>
-    <p>Flask and PostgreSQL APIs, CI/CD with Jenkins and Docker, and test automation with pytest.</p>
+    <p>Flask and PostgreSQL APIs for a client system, query tuning and automated API tests.</p>
   </div>
 </section>
 
 <section id="skills">
   <h2>Skills</h2>
   <dl class="skills">
-    <dt>AI / ML</dt><dd>LoRA fine-tuning (MLX), LLM evaluation and calibration, RAG, multi-agent orchestration, Amazon Bedrock, vLLM</dd>
-    <dt>Languages</dt><dd>Python, Java, Go, TypeScript, SQL</dd>
-    <dt>Backend &amp; cloud</dt><dd>FastAPI, AWS (Lambda, EventBridge, DynamoDB, RDS, S3), GCP, Kafka, Airflow, PostgreSQL, Redis</dd>
-    <dt>Operations</dt><dd>Docker, Kubernetes, GitHub Actions, GitLab CI, Prometheus, CloudWatch</dd>
+    <dt>AI / ML</dt><dd>LoRA fine-tuning (MLX), LLM evaluation and calibration, RAG, multi-agent orchestration, Amazon Bedrock</dd>
+    <dt>Languages</dt><dd>Python, Go, TypeScript, JavaScript, SQL</dd>
+    <dt>Backend &amp; cloud</dt><dd>FastAPI, AWS (Lambda, EventBridge, DynamoDB, RDS, S3), GCP, PostgreSQL, Redis</dd>
+    <dt>Operations</dt><dd>Docker, GitHub Actions, GitLab CI, Prometheus, CloudWatch</dd>
   </dl>
 </section>
 
@@ -96,7 +96,7 @@
 </section>
 
 <footer>
-  <p>Open to backend and AI engineering roles. The best way to reach me is <a href="https://www.linkedin.com/in/ashishv01">LinkedIn</a>.</p>
+  <p>The best way to reach me is <a href="https://www.linkedin.com/in/ashishv01">LinkedIn</a>.</p>
 </footer>
 
 </main>
