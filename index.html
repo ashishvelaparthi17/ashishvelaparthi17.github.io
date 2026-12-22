@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=c2cb3b5d">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +49,13 @@
       <p>Each dot is a message from my project <a href="#projects">claimcascade</a>. Move the slider to decide when the small model may act by itself.</p>
     </div>
     <div class="control">
-      <label for="sure">Act alone when at least <output id="sure-out" for="sure">50%</output> sure</label>
+      <div class="ask"><label for="sure">Act alone when at least <output id="sure-out" for="sure">50%</output> sure</label>
+      <button id="reset" type="button" hidden>Back to 50%</button></div>
       <input id="sure" type="range" min="0" max="100" value="50" step="1">
       <div class="ends" aria-hidden="true"><span>Trust everything</span><span>Trust almost nothing</span></div>
     </div>
     <div class="verdict">
       <p id="verdict" role="status">2 wrong decisions slip through (0.8%), inside the 1% limit. 57 reviews by a person per 1,000 messages.</p>
-      <button id="reset" type="button" hidden>Back to my setting</button>
     </div>
     <div class="lanes">
       <div class="lane small"><b id="n0">168</b><span>Small model decides</span></div>
@@ -117,8 +117,8 @@
   <ol class="jobs">
     <li data-s="Python,FastAPI,AWS,RAG,AI agents,Amazon Bedrock,Redis,DynamoDB,React"><span class="when">2025 – now</span><div><h3>Insurance</h3><p class="role">Software Engineer</p></div>
       <p>Build production AI services for insurance compliance: automated decisions, human review for high-risk cases, and full audit trails. Python, FastAPI and event-driven AWS services, with monitoring and alerting.</p></li>
-    <li data-s="Go,PostgreSQL,Testing"><span class="when">2024 – 2025</span><div><h3>Financial services</h3><p class="role">Software Engineer II</p></div>
-      <p>Go services for system health telemetry, PostgreSQL query tuning, testing and releases.</p></li>
+    <li data-s="Go,GCP,PostgreSQL,Testing"><span class="when">2024 – 2025</span><div><h3>Financial services</h3><p class="role">Software Engineer II</p></div>
+      <p>Go services on GCP for system health telemetry, PostgreSQL query tuning, testing and releases.</p></li>
     <li data-s="Python,FastAPI,React,Docker,CI/CD,Testing"><span class="when">2023 – 2024</span><div><h3>Telecommunications</h3><p class="role">Full Stack Developer</p></div>
       <p>Python and FastAPI services, React dashboards for network monitoring, testing and releases.</p></li>
     <li data-s="Node.js,TypeScript,AWS,DynamoDB"><span class="when">2022</span><div><h3>Cloud computing</h3><p class="role">SDE Intern</p></div>
@@ -143,7 +143,7 @@
   <p>The best way to reach me is <a href="https://www.linkedin.com/in/ashishv01">LinkedIn</a>.</p>
 </footer>
 
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=e7c6748d"></script>
+<script src="app.js?v=64f867b2"></script>
 </body>
 </html>
