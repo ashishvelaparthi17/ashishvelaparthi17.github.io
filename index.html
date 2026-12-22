@@ -5,100 +5,145 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ashish Velaparthi · Software Engineer</title>
 <meta name="description" content="Ashish Velaparthi: software engineer building reliable backend systems for AI.">
+<meta property="og:title" content="Ashish Velaparthi · Backend &amp; AI Systems">
+<meta property="og:description" content="I build reliable backend systems for AI. Move the slider and see when a model should act alone, and when a person should decide.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ashishvelaparthi17.github.io/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='7' cy='16' r='5' fill='%232a5bd7'/><circle cx='18' cy='16' r='4' fill='%23c97a00'/><circle cx='27' cy='16' r='3' fill='%23c2337a'/></svg>">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="hero">
-  <p class="eyebrow">Backend &amp; AI Systems · Phoenix, AZ</p>
-  <h1>Ashish Velaparthi</h1>
-  <p class="lede">I build reliable backend systems for AI. I care most about the unglamorous part: making them dependable, measurable and affordable to run.</p>
-  <nav class="links">
-    <a href="https://github.com/ashishvelaparthi17">GitHub</a>
-    <a href="https://www.linkedin.com/in/ashishv01">LinkedIn</a>
+<nav class="bar" aria-label="Main">
+  <a class="mark" href="#main">Ashish Velaparthi</a>
+  <div>
     <a href="#projects">Projects</a>
     <a href="#experience">Experience</a>
-  </nav>
+    <button id="theme" type="button" aria-label="Switch between light and dark">Dark</button>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="hero">
+  <div class="intro">
+    <h1>Ashish Velaparthi</h1>
+    <div>
+      <p class="lede">I build reliable backend systems for AI. I care most about the unglamorous part: making them dependable, measurable and affordable to run.</p>
+      <p class="links">
+        <a class="btn" href="https://github.com/ashishvelaparthi17">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/ashishv01">LinkedIn</a>
+        <span>Backend &amp; AI Systems</span>
+      </p>
+    </div>
+  </div>
+
+  <section class="dial" aria-labelledby="dial-h">
+    <div class="dial-top">
+      <h2 id="dial-h">How sure should AI be before it acts alone?</h2>
+      <p>Each dot is a message from my project <a href="#projects">claimcascade</a>. Move the slider to decide when the small model may act by itself.</p>
+    </div>
+    <div class="control">
+      <label for="sure">Act alone when at least <output id="sure-out" for="sure">50%</output> sure</label>
+      <input id="sure" type="range" min="0" max="100" value="50" step="1">
+      <div class="ends" aria-hidden="true"><span>Trust everything</span><span>Trust almost nothing</span></div>
+    </div>
+    <div class="verdict">
+      <p id="verdict" role="status">2 wrong decisions slip through (0.8%), inside the 1% limit. 57 reviews by a person per 1,000 messages.</p>
+      <button id="reset" type="button" hidden>Back to my setting</button>
+    </div>
+    <div class="lanes">
+      <div class="lane small"><b id="n0">168</b><span>Small model decides</span></div>
+      <div class="lane large"><b id="n1">63</b><span>Bigger model decides</span></div>
+      <div class="lane human"><b id="n2">14</b><span>A person decides</span></div>
+    </div>
+    <div id="field" class="field" aria-hidden="true"></div>
+    <p class="note">Recorded results for 245 validation messages, the set used to choose the setting. A ringed dot is a wrong decision made without a person. &ldquo;Sure&rdquo; means how likely the model rated the least certain part of its answer. All messages are fictional.</p>
+    <noscript><p class="note">The slider needs JavaScript. The setting shown is the one the project uses.</p></noscript>
+  </section>
 </header>
 
 <section id="projects">
-  <h2>Projects</h2>
-
-  <article class="project">
-    <div class="project-head">
-      <h3><a href="https://github.com/ashishvelaparthi17/claimcascade">claimcascade</a></h3>
-      <span class="tags">Python · MLX · LoRA · FastAPI · Docker</span>
+  <h2>claimcascade</h2>
+  <div class="split">
+    <p class="big">Most AI apps send every request to the biggest model they can afford. I wanted to know how much of that is waste.</p>
+    <div>
+      <p>claimcascade reads insurance claim messages and decides what happens next: open a claim, ask for missing details, escalate an injury, or ignore a non-claim. A fine-tuned 1.5B model handles what it is sure about. The rest goes to a 7B model, and anything still doubtful goes to a person.</p>
+      <p><a href="https://github.com/ashishvelaparthi17/claimcascade">Code on GitHub</a> <a href="https://github.com/ashishvelaparthi17/claimcascade#results">Full results</a></p>
     </div>
-    <p>Most LLM apps send every request to the biggest model they can afford. claimcascade asks how much of that is waste. It reads insurance claim messages (email, web forms, SMS, voicemail transcripts) and decides what happens next: open a claim, ask for missing details, escalate an injury, or ignore a non-claim.</p>
-    <ul>
-      <li>A fine-tuned <strong>1.5B model</strong> handles routine messages. When it is unsure, judged by its lowest token log-probability and whether its answer agrees with itself, the message goes to a <strong>7B model</strong>, and disagreements go to a human.</li>
-      <li>Routing thresholds are chosen on a validation split to stay inside an <strong>error budget</strong>, then reported once on a held-out test set.</li>
-      <li>Training data is generated <strong>labels first</strong>: the correct answer is fixed before a model writes the message, and a quality gate rejects drafts that drop or leak facts.</li>
-      <li>Runs entirely on open models on a laptop, at <strong>$0</strong> in API costs. The service sends model errors and timeouts to human review, rejects excess load cleanly, and ships with metrics, Docker and CI.</li>
-    </ul>
-    <div class="stats">
-      <div class="stat"><b>99.1%</b><span>routing accuracy, fine-tuned 1.5B (7B prompted: 80.6%)</span></div>
-      <div class="stat"><b>0.9%</b><span>critical error rate (7B prompted: 14.1%)</span></div>
-      <div class="stat"><b>71% / 23% / 6%</b><span>handled by small model / 7B / human</span></div>
-      <div class="stat"><b>$0</b><span>in API costs, all open models</span></div>
-    </div>
-    <p>Biggest lesson: fixing contradictory training labels and retraining cut critical errors from 5.3% to 0.9%, measured on the same 227 held-out synthetic messages. <a href="https://github.com/ashishvelaparthi17/claimcascade#results">Full results</a>.</p>
-  </article>
+  </div>
 
-  <p class="next">Next up: tooling for testing AI agents, and a retrieval-grounded assistant for production incidents.</p>
+  <div class="follow" id="follow" hidden>
+    <h3>Follow a message</h3>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Example messages"></div>
+    <div class="case" id="case" role="tabpanel" tabindex="0">
+      <figure><figcaption id="chan"></figcaption><blockquote id="msg"></blockquote></figure>
+      <div><ol class="path" id="path"></ol><p class="why" id="why"></p></div>
+    </div>
+    <p class="note">Recorded answers from the held-out test run, not a live model. People and policies are fictional.</p>
+  </div>
+
+  <h3>Small and trained beat big and prompted</h3>
+  <table class="versus">
+    <thead><tr><th scope="col">On 227 held-out test messages</th><th scope="col">Fine-tuned 1.5B</th><th scope="col">Prompted 7B</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Right decision</th><td><b>99.1%</b><i style="--w:99.1%"></i></td><td><b>80.6%</b><i class="o" style="--w:80.6%"></i></td></tr>
+      <tr><th scope="row">Critical errors</th><td><b>0.9%</b><i style="--w:.9%"></i></td><td><b>14.1%</b><i class="o" style="--w:14.1%"></i></td></tr>
+      <tr><th scope="row">Typical response</th><td><b>1.2 s</b></td><td><b>4.7 s</b></td></tr>
+      <tr><th scope="row">Model cost per 1,000</th><td><b>$0.014</b></td><td><b>$0.111</b></td></tr>
+    </tbody>
+  </table>
+
+  <div class="lessons">
+    <div><h3>The data was the bug</h3><p>Some training labels contradicted their own messages. Fixing them and retraining cut critical errors from 5.3% to 0.9%, measured on the same test messages.</p></div>
+    <div><h3>Failure goes to a person</h3><p>Model errors and timeouts go to human review, and excess load is rejected cleanly. The service ships with metrics, Docker and CI.</p></div>
+    <div><h3>Free to run</h3><p>It runs on open models on a laptop, with $0 in API costs. Costs in the table are estimates for comparison.</p></div>
+  </div>
 </section>
 
 <section id="experience">
   <h2>Experience</h2>
-
-  <div class="job">
-    <div class="job-head"><h3>Insurance</h3><span>Software Engineer · 2025 – present</span></div>
-    <p>Build production AI services for insurance compliance: automated decisions, human review for high-risk cases, and full audit trails. Python, FastAPI and event-driven AWS services, with monitoring and alerting.</p>
+  <div class="filter">
+    <p id="filter-h">Pick a skill to see where I used it.</p>
+    <div class="chips" id="chips" role="group" aria-labelledby="filter-h"></div>
+    <p id="filter-out" class="note" role="status"></p>
   </div>
 
-  <div class="job">
-    <div class="job-head"><h3>Financial services</h3><span>Software Engineer II · 2024 – 2025</span></div>
-    <p>Go services for system health telemetry, PostgreSQL query tuning, testing and releases.</p>
-  </div>
-
-  <div class="job">
-    <div class="job-head"><h3>Telecommunications</h3><span>Full Stack Developer · 2023 – 2024</span></div>
-    <p>Python and FastAPI services, React dashboards for network monitoring, testing and releases.</p>
-  </div>
-
-  <div class="job">
-    <div class="job-head"><h3>Cloud computing</h3><span>SDE Intern · 2022</span></div>
-    <p>Node.js and TypeScript backend for an open-source platform that lets researchers launch secure cloud workspaces.</p>
-  </div>
-
-  <div class="job">
-    <div class="job-head"><h3>IT services</h3><span>Software Engineer · 2020 – 2021</span></div>
-    <p>Flask and PostgreSQL APIs for a client system, query tuning and automated API tests.</p>
-  </div>
+  <ol class="jobs">
+    <li data-s="Python,FastAPI,AWS,RAG,AI agents,Amazon Bedrock,Redis,DynamoDB,React"><span class="when">2025 – now</span><div><h3>Insurance</h3><p class="role">Software Engineer</p></div>
+      <p>Build production AI services for insurance compliance: automated decisions, human review for high-risk cases, and full audit trails. Python, FastAPI and event-driven AWS services, with monitoring and alerting.</p></li>
+    <li data-s="Go,PostgreSQL,Testing"><span class="when">2024 – 2025</span><div><h3>Financial services</h3><p class="role">Software Engineer II</p></div>
+      <p>Go services for system health telemetry, PostgreSQL query tuning, testing and releases.</p></li>
+    <li data-s="Python,FastAPI,React,Docker,CI/CD,Testing"><span class="when">2023 – 2024</span><div><h3>Telecommunications</h3><p class="role">Full Stack Developer</p></div>
+      <p>Python and FastAPI services, React dashboards for network monitoring, testing and releases.</p></li>
+    <li data-s="Node.js,TypeScript,AWS,DynamoDB"><span class="when">2022</span><div><h3>Cloud computing</h3><p class="role">SDE Intern</p></div>
+      <p>Node.js and TypeScript backend for an open-source platform that lets researchers launch secure cloud workspaces.</p></li>
+    <li data-s="Python,Flask,PostgreSQL,Testing"><span class="when">2020 – 2021</span><div><h3>IT services</h3><p class="role">Software Engineer</p></div>
+      <p>Flask and PostgreSQL APIs for a client system, query tuning and automated API tests.</p></li>
+    <li data-s="Python,FastAPI,LoRA fine-tuning,LLM evaluation,Docker,CI/CD,Prometheus,Testing"><span class="when">Project</span><div><h3><a href="#projects">claimcascade</a></h3><p class="role">Open source</p></div>
+      <p>LoRA fine-tuning with MLX, LLM evaluation and calibration, and a FastAPI service with Docker, Prometheus and GitHub Actions.</p></li>
+  </ol>
 </section>
 
-<section id="skills">
-  <h2>Skills</h2>
-  <dl class="skills">
-    <dt>AI / ML</dt><dd>LoRA fine-tuning (MLX), LLM evaluation and calibration, RAG, multi-agent orchestration, Amazon Bedrock</dd>
-    <dt>Languages</dt><dd>Python, Go, TypeScript, JavaScript, SQL</dd>
-    <dt>Backend &amp; cloud</dt><dd>FastAPI, AWS (Lambda, EventBridge, DynamoDB, RDS, S3), GCP, PostgreSQL, Redis</dd>
-    <dt>Operations</dt><dd>Docker, GitHub Actions, GitLab CI, Prometheus, CloudWatch</dd>
-  </dl>
+<section id="education" class="edu">
+  <h2>Education</h2>
+  <div><h3>M.S. Information Technology</h3><p>Arizona State University, GPA 4.0</p></div>
+  <div><h3>B.E. Computer Science</h3><p>GITAM University</p></div>
+  <div><h3>AWS certified</h3><p>AI Practitioner<br>Developer – Associate</p></div>
 </section>
 
-<section id="education">
-  <h2>Education &amp; certifications</h2>
-  <p><strong>M.S. Information Technology</strong>, Arizona State University (GPA 4.0)<br>
-  <strong>B.E. Computer Science</strong>, GITAM University<br>
-  AWS Certified AI Practitioner · AWS Certified Developer – Associate</p>
-</section>
+</main>
 
 <footer>
   <p>The best way to reach me is <a href="https://www.linkedin.com/in/ashishv01">LinkedIn</a>.</p>
 </footer>
 
-</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
