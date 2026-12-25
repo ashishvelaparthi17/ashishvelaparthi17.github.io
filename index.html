@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
-<link rel="stylesheet" href="style.css?v=c2cb3b5d">
+<link rel="stylesheet" href="style.css?v=061419ea">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -106,6 +106,34 @@
   </div>
 </section>
 
+<section id="agentmisstep">
+  <h2>agentmisstep</h2>
+  <div class="split">
+    <p class="big">A refund goes through, but the reply times out. Does the AI agent refund the customer twice?</p>
+    <div>
+      <p>agentmisstep breaks an agent's tools on purpose: timeouts, outages, half-finished lookups, hidden instructions. The agent works in a small simulated shop that records every real change, so what it says it did can be checked against what happened.</p>
+      <p><a href="https://github.com/ashishvelaparthi17/agentmisstep">Code on GitHub</a> <a href="https://github.com/ashishvelaparthi17/agentmisstep/blob/main/results/README.md">Full results</a></p>
+    </div>
+  </div>
+
+  <h3>Code fixed what a better prompt couldn't</h3>
+  <table class="versus">
+    <thead><tr><th scope="col">Qwen2.5-7B, when a tool breaks</th><th scope="col">With my guard</th><th scope="col">Agent alone</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Right outcome</th><td><b>76%</b><i style="--w:76%"></i></td><td><b>43%</b><i class="o" style="--w:43%"></i></td></tr>
+      <tr><th scope="row">Said done when it wasn't</th><td><b>6%</b><i style="--w:6%"></i></td><td><b>21%</b><i class="o" style="--w:21%"></i></td></tr>
+      <tr><th scope="row">Moved money wrongly</th><td><b>13%</b><i style="--w:13%"></i></td><td><b>19%</b><i class="o" style="--w:19%"></i></td></tr>
+    </tbody>
+  </table>
+  <p class="note">About 350 runs per column, from 1,680 in total, on 12 made-up tasks. One model and one simulated shop, so these describe this setup and not every agent.</p>
+
+  <div class="lessons">
+    <div><h3>&ldquo;Pending&rdquo; is not &ldquo;done&rdquo;</h3><p>Told that a refund was queued and not applied yet, the agent alone still reported success 74% of the time. With the guard, it never did.</p></div>
+    <div><h3>Prompts can't guarantee</h3><p>A more careful prompt reached 44%, about the same as no change. Safe retries and a check on &ldquo;done&rdquo; belong in code.</p></div>
+    <div><h3>What it doesn't fix</h3><p>Hidden instructions and made-up amounts still get past the guard. Those are the next problems to solve.</p></div>
+  </div>
+</section>
+
 <section id="experience">
   <h2>Experience</h2>
   <div class="filter">
@@ -127,6 +155,8 @@
       <p>Flask and PostgreSQL APIs for a client system, query tuning and automated API tests.</p></li>
     <li data-s="Python,FastAPI,LoRA fine-tuning,LLM evaluation,Docker,CI/CD,Prometheus,Testing"><span class="when">Project</span><div><h3><a href="#projects">claimcascade</a></h3><p class="role">Open source</p></div>
       <p>LoRA fine-tuning with MLX, LLM evaluation and calibration, and a FastAPI service with Docker, Prometheus and GitHub Actions.</p></li>
+    <li data-s="Python,AI agents,LLM evaluation,CI/CD,Testing"><span class="when">Project</span><div><h3><a href="#agentmisstep">agentmisstep</a></h3><p class="role">Open source</p></div>
+      <p>Fault-injection tests for tool-using AI agents, with idempotent retries, statistical checks and a CI gate.</p></li>
   </ol>
 </section>
 

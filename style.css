@@ -114,3 +114,4 @@ footer p{font-size:1.25rem}
 }
 @media (max-width:430px){.bar a[href="#projects"]{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dot,.jobs li{transition:none}.path li{animation:none;opacity:1}}
+.split+h3{margin-top:clamp(2.5rem,6vw,3.5rem)}
